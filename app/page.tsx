@@ -1,121 +1,43 @@
 "use client"
 
-import { useState } from "react"
 import Header from "@/components/header"
-import ProductGrid from "@/components/product-grid"
-import CartModal from "@/components/cart-modal"
-import CheckoutModal from "@/components/checkout-modal"
 import ShaderBackground from "@/components/shader-background"
 
-interface CartItem {
-  id: number
-  name: string
-  price: number
-  size: string
-  color: string
-  quantity: number
-  image: string
-}
-
-export default function BenzoTshirtShowcase() {
-  const [cartItems, setCartItems] = useState<CartItem[]>([])
-  const [showCart, setShowCart] = useState(false)
-  const [showCheckout, setShowCheckout] = useState(false)
-
-  const addToCart = (product: any, size: string, color: string) => {
-    const existingItemIndex = cartItems.findIndex(
-      (item) => item.id === product.id && item.size === size && item.color === color,
-    )
-
-    if (existingItemIndex >= 0) {
-      const updatedItems = [...cartItems]
-      updatedItems[existingItemIndex].quantity += 1
-      setCartItems(updatedItems)
-    } else {
-      const newItem: CartItem = {
-        id: product.id,
-        name: product.name,
-        price: product.price,
-        size,
-        color,
-        quantity: 1,
-        image: product.images[0],
-      }
-      setCartItems([...cartItems, newItem])
-    }
-  }
-
-  const updateQuantity = (id: number, size: string, color: string, quantity: number) => {
-    if (quantity === 0) {
-      removeItem(id, size, color)
-      return
-    }
-
-    setCartItems((items) =>
-      items.map((item) =>
-        item.id === id && item.size === size && item.color === color ? { ...item, quantity } : item,
-      ),
-    )
-  }
-
-  const removeItem = (id: number, size: string, color: string) => {
-    setCartItems((items) => items.filter((item) => !(item.id === id && item.size === size && item.color === color)))
-  }
-
-  const getTotalItems = () => {
-    return cartItems.reduce((total, item) => total + item.quantity, 0)
-  }
-
-  const handleCheckout = () => {
-    setShowCart(false)
-    setShowCheckout(true)
-  }
-
-  const handleOrderComplete = () => {
-    setCartItems([])
-    setShowCheckout(false)
-  }
-
+export default function BenzoHomepage() {
   return (
     <ShaderBackground>
-      <Header cartCount={getTotalItems()} onCartClick={() => setShowCart(true)} />
+      <Header />
 
-      <div className="absolute top-32 left-8 z-20 max-w-lg">
-        <div className="text-left mb-8">
-            {/* Badge removed as requested */}
-
-          <h1 className="text-4xl md:text-5xl tracking-tight font-light text-white mb-4">
-            <span className="font-medium italic instrument">Stories</span> You
-            <br />
-            <span className="font-light tracking-tight text-white">Can Wear</span>
+      {/* Main content centered for mobile-first design */}
+      <div className="flex flex-col items-center justify-center min-h-screen px-6 text-center">
+        <div className="max-w-md mx-auto space-y-8">
+          {/* Brand name */}
+          <h1 className="text-5xl sm:text-6xl font-bold text-white tracking-tight mb-8">
+            <span className="font-light">BEN</span>
+            <span className="font-bold">ZO</span>
           </h1>
 
-          <p className="text-xs font-light text-white/70 mb-4 leading-relaxed">
+          {/* Navigation links as content */}
+          <nav className="space-y-4 text-white/80">
+            <div className="text-lg font-light tracking-wide">Collections</div>
+            <div className="text-lg font-light tracking-wide">About</div>
+            <div className="text-lg font-light tracking-wide">Contact</div>
+          </nav>
+
+          {/* Main headline */}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl tracking-tight font-light text-white mb-6 leading-tight">
+            <span className="font-medium italic">Stories</span> You
+            <br />
+            <span className="font-light tracking-tight text-white">Can Wear</span>
+          </h2>
+
+          {/* Description */}
+          <p className="text-sm sm:text-base font-light text-white/70 leading-relaxed max-w-sm mx-auto">
             Each design carries a narrative. From street culture to minimalist aesthetics, discover T-shirts that speak
             your language and tell your story.
           </p>
         </div>
       </div>
-
-      <div className="pt-80">
-        <ProductGrid onAddToCart={addToCart} />
-      </div>
-
-      <CartModal
-        isOpen={showCart}
-        onClose={() => setShowCart(false)}
-        items={cartItems}
-        onUpdateQuantity={updateQuantity}
-        onRemoveItem={removeItem}
-        onCheckout={handleCheckout}
-      />
-
-      <CheckoutModal
-        isOpen={showCheckout}
-        onClose={() => setShowCheckout(false)}
-        items={cartItems}
-        onOrderComplete={handleOrderComplete}
-      />
     </ShaderBackground>
   )
 }
