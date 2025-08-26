@@ -82,10 +82,7 @@ export default function BenzoTshirtShowcase() {
 
       <div className="absolute top-32 left-8 z-20 max-w-lg">
         <div className="text-left mb-8">
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/5 backdrop-blur-sm mb-4 relative">
-            <div className="absolute top-0 left-1 right-1 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent rounded-full" />
-            <span className="text-white/90 text-xs font-light relative z-10">✨ Premium T-Shirt Collection</span>
-          </div>
+            {/* Badge removed as requested */}
 
           <h1 className="text-4xl md:text-5xl tracking-tight font-light text-white mb-4">
             <span className="font-medium italic instrument">Stories</span> You
